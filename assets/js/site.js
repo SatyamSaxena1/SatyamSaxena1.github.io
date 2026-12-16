@@ -17,7 +17,7 @@
   var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   root.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
   var meta = document.querySelector('meta[name="theme-color"]');
-  function syncMeta() { if (meta) meta.content = root.getAttribute('data-theme') === 'light' ? '#f4f3fc' : '#05050b'; }
+  function syncMeta() { if (meta) meta.content = root.getAttribute('data-theme') === 'light' ? '#f4ecdc' : '#080b15'; }
   syncMeta();
   document.querySelectorAll('.theme-btn').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -40,6 +40,13 @@
   });
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // narrow screens: the nav link row scrolls sideways, so start it on the current page's link
+  var cur = document.querySelector('.nav nav a[aria-current]');
+  if (cur && cur.parentNode.scrollWidth > cur.parentNode.clientWidth) {
+    var row = cur.parentNode, end = cur.offsetLeft - row.offsetLeft + cur.offsetWidth;
+    row.scrollLeft = Math.max(0, end - row.clientWidth + 24);
+  }
 
   // reveal + bars
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {

@@ -2,12 +2,14 @@
 
 https://blinkedit.me/ (also served at https://satyamsaxena1.github.io/)
 
-A neo-futuristic portfolio with a dark and a light theme. The animated background is a single Three.js fragment shader (drifting glowing blobs); everything else is plain HTML, CSS and JavaScript, so it deploys straight to GitHub Pages with no build step.
+A grand-hotel portfolio with a night and a day theme: an Art Deco skin of brass fittings, cream type and a neon marquee for the name, over a starry night sky (cream stationery with a sunburst by day). The sky is a plain 2D canvas; everything is plain HTML, CSS and JavaScript, so it deploys straight to GitHub Pages with no build step.
 
 - `index.html` - landing page with the landmark-projects grid.
 - `railway/index.html` - the animated Railway Vision story: timeline, labelling method, screenshots and results.
 - `assets/css/theme.css` - the shared design system (dark and light tokens).
-- `assets/js/bg.js` - the WebGL background; falls back to CSS gradients without WebGL and holds still for reduced-motion users.
+- `assets/css/hotel.css` - the grand-hotel theme, layered straight after `theme.css` on every page (night/day tokens, brass buttons, neon marquee, Art Deco type). Remove that one link to get the previous look back.
+- `assets/js/sky.js` - the night-sky background (seeded stars, moon, city glow, the odd shooting star; a sunburst in the day theme). No libraries; still for reduced-motion users and paused in hidden tabs.
+- `assets/fonts/` - self-hosted Limelight, Marcellus, Josefin Sans, Cormorant Garamond and Caveat (Latin, from Fontsource), all SIL OFL 1.1; notices in `assets/fonts/OFL.txt`.
 - `assets/js/site.js` - theme toggle, scroll reveals, counters and the screenshot lightbox.
 - `assets/js/route-map.js` and `assets/data/route.json` - the interactive route map on the railway page (MapLibre, OpenStreetMap tiles, a logged 71 km GPS run between Gonda and Bahraich).
 - `assets/story/` - screenshots used on the railway page (cropped and blurred where needed).

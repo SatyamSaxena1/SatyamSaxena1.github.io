@@ -46,7 +46,7 @@
     // a soft glow sprite, drawn once and stamped behind concept nodes
     var glow = document.createElement('canvas'); glow.width = glow.height = 64;
     var gx = glow.getContext('2d'), gg = gx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gg.addColorStop(0, 'rgba(160,135,255,.55)'); gg.addColorStop(0.4, 'rgba(138,107,255,.18)'); gg.addColorStop(1, 'rgba(138,107,255,0)');
+    gg.addColorStop(0, 'rgba(255,214,140,.5)'); gg.addColorStop(0.4, 'rgba(240,195,106,.16)'); gg.addColorStop(1, 'rgba(240,195,106,0)');
     gx.fillStyle = gg; gx.fillRect(0, 0, 64, 64);
 
     // ---------- physics ----------
@@ -131,7 +131,7 @@
         var r = o.r * o.s * (1 + o.h * 0.35), a = (0.2 + 0.8 * o.f) * Math.min(1, o.s);
         x.globalAlpha = a * (0.55 + o.h * 0.45); x.drawImage(glow, o.x - r * 3.2, o.y - r * 3.2, r * 6.4, r * 6.4);
         x.globalAlpha = a; x.fillStyle = '#efeaff'; x.beginPath(); x.arc(o.x, o.y, r, 0, 6.283); x.fill();
-        x.strokeStyle = '#8a6bff'; x.lineWidth = 2 / view.k; x.stroke();
+        x.strokeStyle = '#f0c36a'; x.lineWidth = 2 / view.k; x.stroke();
       });
       // labels: concepts by size (more appear as you zoom in), plus the hovered post
       x.textAlign = 'center'; x.lineJoin = 'round';

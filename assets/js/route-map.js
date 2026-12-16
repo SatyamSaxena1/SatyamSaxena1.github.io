@@ -12,11 +12,11 @@
   var ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   var theme = function () { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; };
   var PAINT = {
-    dark:  { glow: '#8a6bff', line: '#d6ccff', runner: '#ffb870', halo: '#ffb870',
-             veil: '#0d0830', veilOpacity: .72,
+    dark:  { glow: '#f0c36a', line: '#fff0c8', runner: '#ff8f6b', halo: '#ff8f6b',
+             veil: '#080b1c', veilOpacity: .72,
              base: { 'raster-brightness-max': .8, 'raster-brightness-min': 0, 'raster-saturation': -.3, 'raster-contrast': .6, 'raster-hue-rotate': 0 } },
-    light: { glow: '#5b3df5', line: '#3b2bd9', runner: '#e8761e', halo: '#e8761e',
-             veil: '#efeefb', veilOpacity: .30,
+    light: { glow: '#b98a3c', line: '#5e3f0c', runner: '#b8481f', halo: '#b8481f',
+             veil: '#f4ecdc', veilOpacity: .30,
              base: { 'raster-brightness-max': 1, 'raster-brightness-min': .06, 'raster-saturation': -.35, 'raster-contrast': -.05, 'raster-hue-rotate': 0 } }
   };
 
