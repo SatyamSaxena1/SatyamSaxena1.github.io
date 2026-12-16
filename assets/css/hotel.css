@@ -90,7 +90,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--accent)}
 .hero h1 span:first-child{font-style:italic;font-weight:500;margin:0 0 .06em .04em;color:var(--fg)}
 .hero h1 .grad{position:relative;display:inline-block;margin-top:.1em;padding:.2em .36em .1em;font-family:var(--f-deco);font-style:normal;font-weight:400;font-size:.92em;
   letter-spacing:.06em;text-transform:uppercase;line-height:1;animation:neon-on 2.6s steps(1) .5s both,neon-hum 7s ease-in-out 3.2s infinite;
-  -webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:var(--neon-core);color:var(--neon-core);
+  -webkit-background-clip:border-box;background-clip:border-box;color:var(--neon-core);
   background:radial-gradient(120% 140% at 50% 120%,rgba(255,79,109,.20),transparent 60%),linear-gradient(180deg,#17121c,#0c0a12);
   border:2px solid rgba(240,195,106,.62);border-radius:10px;
   box-shadow:inset 0 0 0 5px #0c0a12,inset 0 0 0 6px rgba(240,195,106,.22),0 0 0 1px rgba(0,0,0,.6),0 28px 60px -26px rgba(255,79,109,.55);
@@ -100,7 +100,8 @@ a:focus-visible,button:focus-visible{outline-color:var(--accent)}
   background:radial-gradient(circle,#fff6d2 0 2.4px,rgba(255,206,120,.55) 3.4px,transparent 5.5px) 0 0/22px 10px repeat-x,
              radial-gradient(circle,#fff6d2 0 2.4px,rgba(255,206,120,.55) 3.4px,transparent 5.5px) 0 100%/22px 10px repeat-x;
   animation:bulbs 3.6s ease-in-out infinite}
-@keyframes neon-on{0%{opacity:.15;text-shadow:none}8%{opacity:1;text-shadow:var(--glow)}11%{opacity:.25;text-shadow:none}16%{opacity:1;text-shadow:var(--glow)}19%{opacity:.4;text-shadow:none}26%,100%{opacity:1;text-shadow:var(--glow)}}
+/* only the tubes flicker; the sign box and its bulbs stay lit */
+@keyframes neon-on{0%{color:#4b3b46;text-shadow:none}8%{color:var(--neon-core);text-shadow:var(--glow)}11%{color:#5a4853;text-shadow:none}16%{color:var(--neon-core);text-shadow:var(--glow)}19%{color:#4b3b46;text-shadow:none}26%,100%{color:var(--neon-core);text-shadow:var(--glow)}}
 @keyframes neon-hum{0%,100%{filter:none}48%{filter:brightness(1.06)}50%{filter:brightness(.9)}52%{filter:brightness(1.05)}}
 @keyframes bulbs{0%,100%{opacity:1}50%{opacity:.72}}
 :root[data-theme="light"] .hero h1 .grad{box-shadow:inset 0 0 0 5px #0c0a12,inset 0 0 0 6px rgba(240,195,106,.22),0 26px 50px -24px rgba(90,40,30,.55)}
