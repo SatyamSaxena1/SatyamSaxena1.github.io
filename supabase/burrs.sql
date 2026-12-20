@@ -18,6 +18,10 @@ create table if not exists public.burrs (
 
 alter table public.burrs enable row level security;
 
+revoke all on public.burrs from public, anon, authenticated;
+grant select on public.burrs to anon, authenticated;
+grant insert (page, x, y, body) on public.burrs to anon, authenticated;
+
 create policy "burrs are public" on public.burrs
   for select to anon, authenticated using (true);
 
@@ -30,7 +34,7 @@ create policy "anyone can leave a plain burr" on public.burrs
 -- Flood guard that doesn't need to store anything about visitors:
 -- at most 40 new burrs per 10 minutes across the whole site.
 create or replace function public.burrs_flood_guard() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql set search_path = '' as $$
 begin
   if (select count(*) from public.burrs where created_at > now() - interval '10 minutes') >= 40 then
     raise exception 'too many burrs right now, try again in a bit';

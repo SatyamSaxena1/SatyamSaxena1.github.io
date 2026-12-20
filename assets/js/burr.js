@@ -2,16 +2,16 @@
    Everyone sees every burr, live. Text is always rendered as text (never HTML). */
 (function () {
   'use strict';
-  var CFG = { url: 'SUPABASE_URL', key: 'SUPABASE_PUBLISHABLE_KEY' };
+  var CFG = { url: 'https://mxrdetfqvxdgkrotwcac.supabase.co', key: 'sb_publishable_Ef9a3vCw9PQv58X14vdCWQ_YtQwVKoM' };
   var host = location.hostname;
   var preview = /[?&]burr=1\b/.test(location.search);
   // Only the memorable site gets the playful layer; the professional one stays plain.
   if (host !== 'blinkedit.me' && !preview) return;
-  if (/^SUPABASE_/.test(CFG.url)) return;
+
 
   var page = location.pathname.replace(/index\.html$/, '');
   var REST = CFG.url + '/rest/v1/burrs';
-  var H = { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' };
+  var H = { apikey: CFG.key, 'Content-Type': 'application/json' };
   var layer = document.createElement('div');
   layer.className = 'burr-layer';
   document.body.appendChild(layer);
