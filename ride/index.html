@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Golden Line | Satyam Saxena</title>
+  <meta name="description" content="A simulated cab-roof ride along 25 kV overhead line, with a toggle that shows the pantograph and its contact with the wire.">
+  <meta name="theme-color" content="#080b15">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=25">
+  <style>
+    body{min-height:100vh;display:flex;flex-direction:column}
+    .rd-back{display:inline-block;margin:18px 20px;color:var(--muted);font-size:14px}
+    .rd-back:hover{color:var(--fg)}
+    main{flex:1;display:grid;place-items:center;padding:0 16px 28px}
+    .rd-stage{position:relative;width:min(1180px,100%);background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+    .rd-frame{position:relative;height:0;padding-bottom:56.25%}
+    .rd-frame video,.rd-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .rd-frame video{object-fit:contain}
+    .rd-hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:14px 18px;color:#fff;
+      font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;
+      background:linear-gradient(#0008,#0000);text-shadow:0 1px 6px #000a;pointer-events:none}
+    .rd-hud b{display:block;font-size:22px;letter-spacing:.02em}
+    .rd-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(#0000,#000a)}
+    .rd-btn{appearance:none;border:1px solid #fff4;background:#0006;color:#fff;border-radius:999px;padding:8px 16px;white-space:nowrap;cursor:pointer;
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .rd-btn:hover,.rd-btn:focus-visible{background:#fff2;outline:2px solid var(--accent);outline-offset:2px}
+    .rd-btn[aria-pressed="true"]{background:var(--c-pan);border-color:var(--c-pan);color:#00140b}
+    .rd-track{flex:1;accent-color:var(--c-pan)}
+    .rd-note{max-width:1180px;margin:16px auto 0;color:var(--muted);font-size:14px;line-height:1.6}
+    .rd-note a{color:var(--fg);text-decoration:underline}
+    @media (max-width:640px){
+      .rd-stage{border-radius:14px}
+      .rd-hud{padding:8px 10px;font-size:9px}.rd-hud b{font-size:14px}
+      .rd-bar{position:static;background:#0b0d18;padding:10px}
+      .rd-btn{padding:9px 12px;font-size:12px}
+    }
+    .rd-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+    .rd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+    body{background:radial-gradient(ellipse at 36% 38%,#392922,transparent 65%),#090d15;--accent:#ffda92}
+    main>div{width:min(100%,1080px);min-width:0}
+    h1{font:normal clamp(34px,5vw,64px)/1 Georgia,serif;letter-spacing:-.045em;margin:0 0 18px;color:#ffe1ac}
+    .rd-bar{position:static;background:#10151e;flex-wrap:wrap}
+    .rd-track{min-width:60px;height:34px;cursor:pointer;accent-color:#ffda92}
+    .rd-btn{font:600 13px system-ui;min-height:44px}
+    #play{min-width:74px}
+    .rd-hud{background:linear-gradient(#000b,transparent)}
+    .rd-legend[hidden]{display:none}
+    @media(max-width:640px){.rd-track{order:-1;flex-basis:100%}.rd-bar{gap:5px}.rd-btn{flex:1;padding:6px;font-size:12px}.rd-hud{position:static;background:#10151e}.rd-frame{height:auto;padding:0;display:flex;flex-direction:column}.rd-frame video{position:static;aspect-ratio:16/9}.rd-frame canvas{height:auto;aspect-ratio:16/9;top:0}}
+  </style>
+</head>
+<body>
+  <a class="rd-back" href="../railway/">&larr; Railway Vision</a>
+  <main>
+    <div>
+      <h1>The Golden Line</h1>
+      <div class="rd-stage" id="stage">
+        <div class="rd-frame">
+        <video id="v" src="dawn.mp4" poster="dawn.jpg" muted loop playsinline webkit-playsinline preload="auto" aria-label="Simulated cab-roof ride toward overhead line, pantograph raised against the contact wire"></video>
+        <canvas id="ov" aria-hidden="true"></canvas>
+        <div class="rd-hud" aria-hidden="true">
+          <div>Simulated &middot; cab roof<b id="spd">23.4 km/h</b></div>
+          <div style="text-align:right">Gantry<b id="gan">&ndash;</b></div>
+        </div>
+        </div>
+        <div class="rd-bar">
+          <button class="rd-btn" id="play" >Play</button>
+          <input class="rd-track" id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek through ride">
+          <button class="rd-btn" id="mv" disabled aria-pressed="false">Overlay</button>
+          <button class="rd-btn" id="pass" disabled>At gantry</button>
+        </div>
+      </div>
+      <p class="rd-note">
+        Watch the collector slide along the wire. Choose <strong>At gantry</strong> to freeze the crossing and inspect the contact point.
+        The outlines come from the Blender simulation. See <a href="../railway/">real detections in Railway Vision</a>.
+      </p>
+      <div class="rd-legend" hidden aria-hidden="true">
+        <span><i style="background:var(--c-pan)"></i>pantograph</span>
+        <span><i style="background:var(--c-arm)"></i>collector</span>
+        <span><i style="background:var(--c-cp)"></i>contact point</span>
+      </div>
+    </div>
+  </main>
+<script>
+(function(){
+  var v=document.getElementById('v'),ov=document.getElementById('ov'),ctx=ov.getContext('2d'),
+      play=document.getElementById('play'),seek=document.getElementById('seek'),mv=document.getElementById('mv'),
+      gan=document.getElementById('gan'),spd=document.getElementById('spd'),D=null,on=false,
+      still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pass=document.getElementById('pass'),legend=document.querySelector('.rd-legend');
+  function ready(){pass.disabled=mv.disabled=!(D && v.readyState>=1)}
+  v.onloadedmetadata=ready;
+  fetch('dawn.json').then(function(r){return r.json()}).then(function(j){D=j;ready();draw()}).catch(function(){mv.hidden=pass.hidden=true;document.querySelector(".rd-note").textContent="Overlay unavailable. You can still play the simulation."});
+  function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#0f0'}
+  function rect(){ // letterboxed video rectangle inside the canvas
+    var W=ov.width,H=ov.height,ar=16/9,w=W,h=W/ar; if(h>H){h=H;w=H*ar}
+    return {x:(W-w)/2,y:(H-h)/2,w:w,h:h};
+  }
+  function box(r,b,col,label,below){
+    if(!b)return; var x=r.x+b[0]*r.w,y=r.y+b[1]*r.h,w=(b[2]-b[0])*r.w,h=(b[3]-b[1])*r.h;
+    ctx.strokeStyle=col;ctx.lineWidth=2*devicePixelRatio;ctx.strokeRect(x,y,w,h);
+    ctx.font='600 '+((r.w/devicePixelRatio<600?10:12)*devicePixelRatio)+'px ui-monospace,Consolas,monospace';
+    var t=ctx.measureText(label).width+10*devicePixelRatio,hh=18*devicePixelRatio,ly=below?Math.min(y+h,r.h-hh):Math.max(0,y-hh);
+    ctx.fillStyle=col;ctx.fillRect(x,ly,t,hh);ctx.fillStyle='#00140b';ctx.fillText(label,x+5*devicePixelRatio,ly+hh-5*devicePixelRatio);
+  }
+  function draw(time=v.currentTime){
+    var s=ov.getBoundingClientRect();
+    if(ov.width!==Math.round(s.width*devicePixelRatio)){ov.width=Math.round(s.width*devicePixelRatio);ov.height=Math.round(s.height*devicePixelRatio)}
+    ctx.clearRect(0,0,ov.width,ov.height);
+    if(!D)return;
+    var i=Math.min(D.data.length-1,Math.max(0,Math.floor(time*D.fps+0.0001))),d=D.data[i];
+    gan.textContent=i && d.next_gantry_m>D.data[i-1].next_gantry_m?'Overhead':d.next_gantry_m.toFixed(1)+' m'; spd.textContent=d.speed_kmh+' km/h';
+    if(!on)return;
+    var r=rect();
+    box(r,d.pantograph,css('--c-pan'),'pantograph',true);
+    box(r,d.collector,css('--c-arm'),'collector');
+    var cx=r.x+d.contact[0]*r.w,cy=r.y+d.contact[1]*r.h,R=(r.w/devicePixelRatio<600?5:9)*devicePixelRatio;
+    ctx.strokeStyle=css('--c-cp');ctx.lineWidth=2*devicePixelRatio;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.moveTo(cx-R*1.6,cy);ctx.lineTo(cx+R*1.6,cy);ctx.moveTo(cx,cy-R*1.6);ctx.lineTo(cx,cy+R*1.6);ctx.stroke();
+  }
+  function sync(time){
+    draw(time);
+    if(v.duration)seek.value=Math.round(time/v.duration*1000);
+  }
+  if(v.requestVideoFrameCallback){
+    v.requestVideoFrameCallback(function frame(_,meta){
+      sync(meta.mediaTime);
+      v.requestVideoFrameCallback(frame);
+    });
+  }else v.ontimeupdate=()=>sync(v.currentTime);
+  v.onseeked=()=>sync(v.currentTime);
+  pass.onclick=()=>{
+    v.pause();
+    const i=D.data.findIndex((d,k)=>k && d.next_gantry_m>D.data[k-1].next_gantry_m);
+    v.currentTime=(i+.5)/D.fps;
+    if(!on)mv.click();
+  };
+  play.onclick=function(){v.paused?v.play():v.pause()};
+  v.onplay=function(){play.textContent='Pause'};v.onpause=function(){play.textContent='Play'};
+  seek.oninput=function(){if(v.duration)v.currentTime=seek.value/1000*v.duration};
+  mv.onclick=function(){on=!on;mv.setAttribute('aria-pressed',on);legend.hidden=!on;draw()};
+  addEventListener('resize',()=>draw());
+  document.addEventListener('keydown',function(e){if(e.code==='Space'&&e.target===document.body){e.preventDefault();play.click()}});
+  if(!still){v.play().catch(function(){})}
+
+})();
+</script>
+</body>
+</html>
