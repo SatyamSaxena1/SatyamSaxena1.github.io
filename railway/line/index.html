@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>On the roof | Satyam Saxena</title>
+  <meta name="description" content="Ride on a train roof at first light and see how my software measures the overhead line.">
+  <meta name="theme-color" content="#1b1a1c">
+  <meta name="robots" content="noindex">
+  <link rel="preload" as="image" href="line.jpg">
+  <style>
+    :root{--cyan:#6ff0ff;--orange:#ffa347;--red:#ff7a5c;--ink:#fff6ea}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;overflow:hidden;background:#1b1a1c;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+    #scene{position:fixed;inset:0;background:url(line.jpg) center/cover;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    #scene.held{cursor:grabbing}#scene canvas{display:block;width:100%;height:100%}
+    #labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+    #labels b{position:absolute;left:0;top:0;white-space:nowrap;color:var(--c);font-weight:600;font-size:clamp(15px,1.25vw,20px);font-variant-numeric:tabular-nums;-webkit-text-stroke:4px #14100ccc;paint-order:stroke fill;text-shadow:0 0 14px #14100c99;will-change:transform,opacity}
+    #labels b.big{font-size:clamp(30px,3.6vw,58px);font-weight:650;letter-spacing:-.02em}
+    #say{position:fixed;left:50%;bottom:max(7vh,56px);transform:translateX(-50%);width:min(660px,88vw);margin:0;text-align:center;font-size:clamp(18px,1.7vw,25px);line-height:1.38;text-wrap:balance;pointer-events:none;text-shadow:0 0 3px #0d0b0a,0 1px 16px #0d0b0a,0 0 34px #0d0b0a;opacity:0}
+    #say strong{display:block;font-size:1.32em;font-weight:650;letter-spacing:-.01em}
+    .edge{position:fixed;top:max(18px,env(safe-area-inset-top));color:var(--ink);font-size:15px;text-decoration:none;text-shadow:0 1px 8px #0d0b0a;padding:8px 0;opacity:.86}
+    a.edge{left:22px}a.edge:hover{opacity:1;text-decoration:underline}a.edge:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+    #hint{right:22px;margin:0}
+    @media(max-width:640px){#hint{right:auto;left:22px;top:calc(max(18px,env(safe-area-inset-top)) + 28px)}}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <h1 class="sr">On the roof: how my software measures the overhead line</h1>
+  <div id="scene" tabindex="0" role="application" aria-label="A looping ride on a train roof. Drag or use the arrow keys to look around. Press Space to freeze time."></div>
+  <div id="labels" aria-hidden="true"></div>
+  <p id="say" aria-live="polite"></p>
+  <a class="edge" href="../">&larr; Railway vision</a>
+  <p class="edge" id="hint">Drag to look. Space or tap freezes time.</p>
+  <script type="module" src="line.js"></script>
+</body>
+</html>
