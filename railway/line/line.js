@@ -1,7 +1,8 @@
-import * as THREE from 'three'
-import {LineSegments2} from 'three/addons/lines/LineSegments2.js'
-import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js'
-import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
+// Full addresses, not an import map: iOS 15 has no import maps (Safari 16.4+).
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'
+import {LineSegments2} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineSegments2.js/+esm'
+import {LineSegmentsGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineSegmentsGeometry.js/+esm'
+import {LineMaterial} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineMaterial.js/+esm'
 
 // Everything is in Blender's metres: x right, y along the track, z up. Each video frame is hung in front of the
 // camera that rendered it, so the visitor can turn their head and live 3D still sits exactly on the picture.
@@ -12,7 +13,8 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, tall=innerHei
 const host=$('scene'), scene=new THREE.Scene(), eye=new THREE.PerspectiveCamera(50,1,.05,400)
 const gl=new THREE.WebGLRenderer({antialias:true}); gl.setPixelRatio(Math.min(devicePixelRatio,2)); gl.outputColorSpace=THREE.SRGBColorSpace
 
-const film=document.createElement('video'); Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',src:tall?'line-tall.mp4':'line.mp4'})
+const film=document.createElement('video'); Object.assign(film,{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'auto',src:tall?'line-tall.mp4':'line.mp4'})
+film.style.cssText='position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none'; host.append(film)   // older iOS only decodes a video that is on the page
 const tex=new THREE.VideoTexture(film); tex.colorSpace=THREE.SRGBColorSpace; tex.generateMipmaps=false; tex.minFilter=THREE.LinearFilter
 const screen=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:tex,toneMapped:false,depthTest:false,depthWrite:false})); screen.renderOrder=-10; screen.frustumCulled=false; scene.add(screen)
 
@@ -36,7 +38,7 @@ function measure(a,b,color,alpha,grow=1,end=.05){          // a dimension that d
   glow([a,e,a.clone().add(t),a.clone().sub(t),e.clone().add(t),e.clone().sub(t)],color,3,alpha); return e
 }
 
-let D,f=0,F={},look={x:0,y:0},want={x:0,y:0},room={x:0,y:0},drag=null,frozen=false,touched=false
+let D,f=0,F={},look={x:0,y:0},want={x:0,y:0},room={x:0,y:0},drag=null,far=0,frozen=false,touched=false
 const pose=new THREE.Object3D(), EDGE=[0,1,1,2,2,3,3,0,4,5,5,6,6,7,7,4,0,4,1,5,2,6,3,7]
 const HEIGHTS=[0,.035,.060,-.030,-.045,-.020]             // wire height at each support, as modelled
 function support(k){                                       // the k-th support ahead of (or behind) the pantograph
@@ -125,11 +127,11 @@ function render(){
 function resize(){gl.setSize(innerWidth,innerHeight,false); pool.forEach(l=>l.material.resolution.set(innerWidth,innerHeight)); if(D)toFrame(f/D.fps)}
 const freeze=v=>{frozen=v; v?film.pause():film.play().catch(()=>{}); met()}, met=()=>{if(!touched){touched=true; setTimeout(()=>$('hint').textContent='Rendered scene. Readings come from its geometry.',1500)}}
 
-host.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,lx:want.x,ly:want.y,far:0}; host.setPointerCapture(e.pointerId); host.classList.add('held')})
+host.addEventListener('pointerdown',e=>{far=0; drag={x:e.clientX,y:e.clientY,lx:want.x,ly:want.y}; host.setPointerCapture(e.pointerId); host.classList.add('held')})
 host.addEventListener('pointermove',e=>{if(!drag){if(e.pointerType==='mouse'&&!calm)want={x:(.5-e.clientX/innerWidth)*1.1,y:(.5-e.clientY/innerHeight)*1.1};return}
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y; drag.far=Math.max(drag.far,Math.hypot(dx,dy)); want={x:clamp(drag.lx+dx/innerWidth*2.6,-1,1),y:clamp(drag.ly+dy/innerHeight*2.6,-1,1)}; if(drag.far>12)met()})
-const up=()=>{if(drag&&drag.far<6)freeze(!film.paused); drag=null; host.classList.remove('held')}
-host.addEventListener('pointerup',up); host.addEventListener('pointercancel',()=>{drag=null;host.classList.remove('held')})
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y; far=Math.max(far,Math.hypot(dx,dy)); want={x:clamp(drag.lx+dx/innerWidth*2.6,-1,1),y:clamp(drag.ly+dy/innerHeight*2.6,-1,1)}; if(far>12)met()})
+const up=()=>{drag=null; host.classList.remove('held')}
+host.addEventListener('pointerup',up); host.addEventListener('pointercancel',up); host.addEventListener('click',()=>{if(far<6)freeze(!film.paused)})   // a click is the gesture iOS accepts for play()
 host.addEventListener('wheel',e=>{e.preventDefault(); const T=film.duration; if(T)film.currentTime=((film.currentTime+clamp(e.deltaY,-90,90)*.0035)%T+T)%T},{passive:false})
 addEventListener('keydown',e=>{const k={ArrowLeft:['x',.25],ArrowRight:['x',-.25],ArrowUp:['y',.3],ArrowDown:['y',-.3]}[e.key]; if(k){want[k[0]]=clamp(want[k[0]]+k[1],-1,1);met();e.preventDefault()} else if(e.key===' '&&!e.target.matches('a')){e.preventDefault();freeze(!film.paused)}})
 
