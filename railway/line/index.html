@@ -24,6 +24,7 @@
     #hint{right:22px;margin:0}
     @media(max-width:640px){#hint{right:auto;left:22px;top:calc(max(18px,env(safe-area-inset-top)) + 28px)}}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}#scene{view-transition-name:roof}}   /* newer browsers grow the picture on the railway page into the ride */
   </style>
 </head>
 <body>
@@ -33,6 +34,6 @@
   <p id="say" aria-live="polite"></p>
   <a class="edge" href="../">&larr; Railway vision</a>
   <p class="edge" id="hint">Drag to look. Space or tap freezes time.</p>
-  <script type="module" src="line.js?v=2"></script>
+  <script type="module" src="line.js?v=3"></script>
 </body>
 </html>

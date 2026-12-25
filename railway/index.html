@@ -23,6 +23,38 @@
   <link rel="stylesheet" href="../assets/css/theme.css?v=25">
   <link rel="stylesheet" href="../assets/css/hotel.css?v=1">
 <link rel="stylesheet" href="../assets/css/burr.css?v=1">
+  <style>
+    /* The door to the ride: one edge-to-edge picture, outlines from ride/real/door.py */
+    .roof{position:relative;display:block;height:56.25vw;max-height:88vh;min-height:340px;margin:clamp(20px,4vw,52px) 0 clamp(26px,4vw,52px);overflow:hidden;color:#fff6ea;text-decoration:none;isolation:isolate}
+    .roof img,.roof svg{position:absolute;inset:0;width:100%;height:100%}
+    .roof img{object-fit:cover;object-position:50% 0;view-transition-name:roof}
+    .roof:after{content:"";position:absolute;inset:56% 0 0;background:linear-gradient(rgba(38,21,10,0),rgba(38,21,10,.56) 48%,rgba(20,12,9,.86))}
+    .roof path{fill:none;stroke:#6ff0ff;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+    .roof .gap{stroke:#ffa347;stroke-width:5}
+    .roof text{fill:#ffa347;font:650 62px "Segoe UI",system-ui,-apple-system,sans-serif;paint-order:stroke;stroke:rgba(20,16,12,.8);stroke-width:8px;stroke-linejoin:round}
+    .roof .tall{display:none}.roof .tall path{stroke-width:3}.roof .tall .gap{stroke-width:4}.roof .tall text{font-size:50px}
+    .roof svg{z-index:1}.roof .flat{opacity:0}
+    .roof-copy{position:absolute;z-index:2;left:0;right:0;bottom:clamp(22px,4vw,48px);display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+    .roof-copy.reveal{transform:none}
+    .roof h2,.roof p{text-shadow:0 1px 14px rgba(20,12,9,.75)}
+    .roof h2{font-size:clamp(38px,5.4vw,66px);line-height:1;margin:0 0 10px}
+    .roof p{margin:0;max-width:34em;font-size:clamp(16px,1.35vw,18px);line-height:1.5}
+    .roof .btn{flex:none}
+    .roof:hover .btn{background:var(--screws),var(--brass-plate-hi)}
+    .roof:focus-visible{outline:3px solid #6ff0ff;outline-offset:-7px}
+    @media(max-width:760px) and (orientation:portrait){.roof{height:150vw;max-height:86vh}.roof img{object-position:50% 100%}.roof .wide{display:none}.roof .tall{display:block}.roof-copy{flex-wrap:wrap}}
+    @media(max-height:480px) and (orientation:landscape){.roof p{display:none}.roof h2{font-size:32px;margin:0}.roof-copy{align-items:center;bottom:16px}}
+    @media(prefers-reduced-motion:no-preference){
+      .roof-copy:not(.in)~svg{visibility:hidden}
+      .roof-copy.in~svg .flat{animation:roof-draw .9s ease-out .2s both,roof-out .5s ease 1.7s forwards}
+      .roof-copy.in~svg .deep{animation:roof-in .8s ease 1.4s both}
+      .roof-copy.in~svg .gap{animation:roof-draw .7s ease-out 2.1s both}
+      .roof-copy.in~svg text{animation:roof-in .4s ease 2.6s both}
+    }
+    @keyframes roof-draw{from{opacity:1;stroke-dasharray:1 1;stroke-dashoffset:1}to{opacity:1;stroke-dasharray:1 1;stroke-dashoffset:0}}
+    @keyframes roof-in{from{opacity:0}to{opacity:1}}
+    @keyframes roof-out{to{opacity:0}}
+  </style>
 </head>
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -55,12 +87,26 @@
       </div>
       <div class="cta reveal">
         <a class="btn primary" href="https://www.kaggle.com/datasets/satyamsaxena12/railway-overhead-line-showcase">Kaggle write-up <b class="ar">&rarr;</b></a>
-        <a class="btn" href="line/">See what it measures <b class="ar">&rarr;</b></a>
         <a class="btn" href="../ride/">Ride The Golden Line <b class="ar">&rarr;</b></a>
         <a class="btn" href="gallery/">Browse 100 images <b class="ar">&rarr;</b></a>
         <a class="btn" href="https://github.com/SatyamSaxena1/railway-overhead-line-detection">Project page on GitHub <b class="ar">&rarr;</b></a>
       </div>
     </section>
+
+    <a class="roof" href="line/">
+      <picture>
+        <source media="(max-width:760px) and (orientation:portrait)" type="image/avif" srcset="line/door-tall.avif">
+        <source media="(max-width:760px) and (orientation:portrait)" srcset="line/door-tall.jpg">
+        <source type="image/avif" srcset="line/door.avif">
+        <img src="line/door.jpg" width="1920" height="1080" alt="">
+      </picture>
+      <div class="roof-copy wrap reveal">
+        <div><h2>See what it measures</h2><p>A rendered ride on the train roof. Flat boxes gain depth, then height, stagger and gradient are read off the wire.</p></div>
+        <span class="btn primary">Step onto the roof</span>
+      </div>
+      <svg class="wide" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path class="flat" pathLength="1" d="M350 329L1573 329L1573 592L350 592ZM807 462L1012 462L1012 595L807 595Z"/><path class="deep" d="M370 330L1552 329L1573 559L350 560ZM463 397L1460 396L1475 592L448 592ZM370 330L463 397M1552 329L1460 396M1573 559L1475 592M350 560L448 592M810 462L1011 462L1012 585L807 586ZM819 478L1009 478L1010 595L816 595ZM810 462L819 478M1011 462L1009 478M1012 585L1010 595M807 586L816 595"/><path class="gap" pathLength="1" d="M1283 200L1109 506M1295 207L1271 193M1121 513L1096 499"/><text x="1243" y="309">2.6 m</text></svg>
+      <svg class="tall" viewBox="0 0 720 1400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="flat" pathLength="1" d="M88 606L634 606L634 723L88 723ZM292 665L383 665L383 725L292 725Z"/><path class="deep" d="M97 606L624 606L634 709L88 709ZM138 636L583 636L590 723L132 723ZM97 606L138 636M624 606L583 636M634 709L590 723M88 709L132 723M293 665L383 665L383 720L292 720ZM297 672L382 672L382 725L296 725ZM293 665L297 672M383 665L382 672M383 720L382 725M292 720L296 725"/><path class="gap" pathLength="1" d="M504 548L426 685M512 552L497 544M434 689L419 681"/><text x="490" y="597">2.6 m</text></svg>
+    </a>
 
     <aside class="wrap legend reveal" aria-label="How to read this page">
       <p><span class="kind kind-work">Data work</span> Numbers measured on labelled data: charts, scores, how the labels were made.</p>

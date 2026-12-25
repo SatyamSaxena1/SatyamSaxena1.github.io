@@ -1,8 +1,6 @@
-// Full addresses, not an import map: iOS 15 has no import maps (Safari 16.4+).
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'
-import {LineSegments2} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineSegments2.js/+esm'
-import {LineSegmentsGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineSegmentsGeometry.js/+esm'
-import {LineMaterial} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lines/LineMaterial.js/+esm'
+// Browsers with import maps (Safari 16.4+, Chrome 89+) get current three.js. iOS 15 stays on 0.170, which is known to run there.
+const lib='https://cdn.jsdelivr.net/npm/three@'+(HTMLScriptElement.supports?.('importmap')?'0.188.0':'0.170.0')+'/', add=n=>import(`${lib}examples/jsm/lines/${n}.js/+esm`)
+const [THREE,{LineSegments2},{LineSegmentsGeometry},{LineMaterial}]=await Promise.all([import(lib+'+esm'),add('LineSegments2'),add('LineSegmentsGeometry'),add('LineMaterial')])
 
 // Everything is in Blender's metres: x right, y along the track, z up. Each video frame is hung in front of the
 // camera that rendered it, so the visitor can turn their head and live 3D still sits exactly on the picture.
@@ -13,7 +11,8 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, tall=innerHei
 const host=$('scene'), scene=new THREE.Scene(), eye=new THREE.PerspectiveCamera(50,1,.05,400)
 const gl=new THREE.WebGLRenderer({antialias:true}); gl.setPixelRatio(Math.min(devicePixelRatio,2)); gl.outputColorSpace=THREE.SRGBColorSpace
 
-const film=document.createElement('video'); Object.assign(film,{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'auto',src:tall?'line-tall.mp4':'line.mp4'})
+const film=document.createElement('video'); Object.assign(film,{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'auto'})
+const reel=tall?'line-tall':'line'; film.innerHTML=`<source src="${reel}.mp4" type="video/mp4">`
 film.style.cssText='position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none'; host.append(film)   // older iOS only decodes a video that is on the page
 const tex=new THREE.VideoTexture(film); tex.colorSpace=THREE.SRGBColorSpace; tex.generateMipmaps=false; tex.minFilter=THREE.LinearFilter
 const screen=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:tex,toneMapped:false,depthTest:false,depthWrite:false})); screen.renderOrder=-10; screen.frustumCulled=false; scene.add(screen)
