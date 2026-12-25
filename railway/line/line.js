@@ -12,7 +12,9 @@ const host=$('scene'), scene=new THREE.Scene(), eye=new THREE.PerspectiveCamera(
 const gl=new THREE.WebGLRenderer({antialias:true}); gl.setPixelRatio(Math.min(devicePixelRatio,2)); gl.outputColorSpace=THREE.SRGBColorSpace
 
 const film=document.createElement('video'); Object.assign(film,{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'auto'})
-const reel=tall?'line-tall':'line'; film.innerHTML=`<source src="${reel}.mp4" type="video/mp4">`
+// AV1 is about half the size, but only for devices that decode it without straining; H.264 for everyone else, iOS 15 included
+const reel=tall?'line-tall':'line', av1=await navigator.mediaCapabilities?.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="av01.0.08M.08"',width:1920,height:1080,bitrate:4e6,framerate:24}}).catch(()=>null)
+film.innerHTML=(av1?.powerEfficient?`<source src="${reel}-av1.mp4" type="video/mp4">`:'')+`<source src="${reel}.mp4" type="video/mp4">`
 film.style.cssText='position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none'; host.append(film)   // older iOS only decodes a video that is on the page
 const tex=new THREE.VideoTexture(film); tex.colorSpace=THREE.SRGBColorSpace; tex.generateMipmaps=false; tex.minFilter=THREE.LinearFilter
 const screen=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:tex,toneMapped:false,depthTest:false,depthWrite:false})); screen.renderOrder=-10; screen.frustumCulled=false; scene.add(screen)
