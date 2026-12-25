@@ -44,7 +44,7 @@
     .steps li{counter-increment:s;position:relative;padding:18px 20px 18px 58px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
     .steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
     .steps b{display:block;margin-bottom:4px}
-    /* The door to the gust: one edge-to-edge picture, taken from zettelkasten/gust/ itself */
+    /* The doors to the gust and the story: edge-to-edge pictures, taken from the pages they open */
     .gust{position:relative;display:block;height:56.25vw;max-height:88vh;min-height:340px;margin:clamp(20px,4vw,52px) 0 clamp(26px,4vw,52px);overflow:hidden;color:#fff3dc;text-decoration:none;isolation:isolate}
     .gust img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;view-transition-name:gust}
     .gust:after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(rgba(8,8,18,0),rgba(8,8,18,.66) 48%,rgba(8,8,18,.93))}
@@ -118,6 +118,17 @@
       </div>
       <p class="note reveal" style="margin-top:12px">My saves weren't all work-related, so this shows the 333 from tech, study, career, film and iOS subreddits, with titles checked by hand. Only titles, subreddits and keywords are published; no post text, comments or usernames.</p>
     </section>
+
+    <a class="gust" href="story/">
+      <picture>
+        <source media="(max-width:760px) and (orientation:portrait)" srcset="story/door-tall.webp">
+        <img src="story/door.webp" width="1920" height="1080" alt="" loading="lazy" style="view-transition-name:story">
+      </picture>
+      <div class="gust-copy wrap reveal">
+        <div><h2>One idea leads to another</h2><p>A story in six scenes: a heap of saved posts leaves the desk, finds its drawers and gets tied together. Pick a card to see what it joins.</p></div>
+        <span class="btn primary">Start the story</span>
+      </div>
+    </a>
 
     <section class="sec wrap">
       <div class="sec-head reveal"><h2>How it <span class="grad">works</span></h2><p>Python end to end, running on my own machine. Nothing goes to a server.</p></div>

@@ -7,6 +7,7 @@ A grand-hotel portfolio with a night and a day theme: an Art Deco skin of brass 
 - `index.html` - landing page with the landmark-projects grid.
 - `railway/index.html` - the animated Railway Vision story: timeline, labelling method, screenshots and results.
 - `zettelkasten/gust/` - the gust: saved posts blow around a room and file themselves into 45 drawers. Live three.js over one still picture of the room; `tools/gust/room.py` renders that picture in Blender.
+- `zettelkasten/story/` - the slip-box story: six looping scenes from a heap of saved posts to a web of ideas. Live three.js over still pictures; `tools/story/pictures.py` renders them in Blender.
 - `assets/css/theme.css` - the shared design system (dark and light tokens).
 - `assets/css/hotel.css` - the grand-hotel theme, layered straight after `theme.css` on every page (night/day tokens, brass buttons, neon marquee, Art Deco type). Remove that one link to get the previous look back.
 - `assets/js/sky.js` - the night-sky background (seeded stars, moon, city glow, the odd shooting star; a sunburst in the day theme). No libraries; still for reduced-motion users and paused in hidden tabs.
