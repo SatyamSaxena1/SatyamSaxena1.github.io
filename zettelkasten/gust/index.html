@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The gust | Satyam Saxena</title>
+  <meta name="description" content="333 saved Reddit posts blow around a room, then file themselves into a cabinet by the ideas they share.">
+  <meta name="theme-color" content="#0a0d18">
+  <meta name="robots" content="noindex">
+  <link rel="preload" as="image" crossorigin href="room-tall.webp" media="(orientation:portrait)">
+  <link rel="preload" as="image" crossorigin href="room-wide.webp" media="(orientation:landscape)">
+  <style>
+    @font-face{font-family:"Cormorant Garamond";font-weight:700;src:url(../../assets/fonts/cormorant-garamond-latin-700-normal.woff2)}
+    @font-face{font-family:"Josefin Sans";font-weight:600;src:url(../../assets/fonts/josefin-sans-latin-600-normal.woff2)}
+    @font-face{font-family:"Caveat";font-weight:600;src:url(../../assets/fonts/caveat-latin-600-normal.woff2)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;overflow:hidden;background:#0a0d18;color:#fff3dc;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+    #scene{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
+    #scene.over{cursor:pointer}#scene.held{cursor:grabbing}
+    #scene canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s}#scene canvas.on{opacity:1}
+    #scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#05060c99,transparent 14%,transparent 70%,#05060cd9 97%)}
+    #say{position:fixed;left:50%;bottom:max(5vh,34px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(660px,88vw);margin:0;text-align:center;font-size:clamp(17px,1.5vw,22px);line-height:1.4;text-wrap:balance;pointer-events:none;text-shadow:0 0 3px #05060c,0 1px 16px #05060c,0 0 34px #05060c;transition:opacity .35s}
+    #say strong{display:block;font:700 1.8em/1.12 "Cormorant Garamond",Georgia,serif;margin-bottom:3px}
+    .edge{position:fixed;z-index:1;top:max(18px,env(safe-area-inset-top));margin:0;padding:8px 0;color:inherit;font-size:15px;text-decoration:none;text-shadow:0 1px 8px #05060c;opacity:.9}
+    a.edge{left:22px}a.edge:hover{opacity:1;text-decoration:underline}#help{right:22px;text-align:right}#help p{margin:0}
+    #tilt{margin:6px 0 0;padding:6px 0;border:0;background:none;color:#f0c36a;font:inherit;text-shadow:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    a.edge:focus-visible,#tilt:focus-visible{outline:2px solid #f0c36a;outline-offset:4px}#scene:focus-visible{box-shadow:inset 0 0 0 3px #f0c36a}
+    @media(max-width:640px){#help{right:auto;left:22px;text-align:left;top:calc(max(18px,env(safe-area-inset-top)) + 28px)}#tilt{margin-top:0}}
+    @media(max-height:480px){#say{bottom:12px;font-size:15px}}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+    @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}#scene{view-transition-name:gust}}
+  </style>
+</head>
+<body>
+  <h1 class="sr">The gust: saved posts find their drawers</h1>
+  <a class="edge" href="../">&larr; Zettelkasten</a>
+  <div id="scene" tabindex="0" role="application" aria-label="A looping scene. Loose cards blow around a room, then file themselves into a cabinet of 45 drawers. Drag or use the arrow keys to look around. Press Space to freeze time. Press Tab to go through the drawers."></div>
+  <div class="edge" id="help"><p id="hint"></p><button id="tilt" type="button" hidden>Tilt to steer the wind</button></div>
+  <div class="sr" id="drawers" role="group" aria-label="Drawers"></div>
+  <p id="say" aria-live="polite"></p>
+  <script type="module" src="gust.js"></script>
+</body>
+</html>
